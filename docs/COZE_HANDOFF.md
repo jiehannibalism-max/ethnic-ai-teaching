@@ -1,98 +1,143 @@
 # 智能体接入：给「扣子编程 / TRAE 轻量版」的交接说明
 
-## 先回答"能不能直接嵌入"
+## 一、先给结论：直接 iframe 行不通，但官方给了正规通道
 
-**能，但有前提，我已经把两条路都写进网站里了：**
+查证了官方文档（2026-12-28）：
 
-| 方式 | 前提 | 本站实现 |
-|---|---|---|
-| **站内 iframe 嵌入** | 智能体已「发布」成公开网页，且该页面没有用 `X-Frame-Options` / CSP `frame-ancestors` 禁止被嵌入 | 智能体卡片「站内打开」按钮，弹窗里 iframe |
-| **新窗口打开**（保底） | 只要有公开 URL | 智能体卡片「新窗口」按钮，100% 可用 |
+- **官方 FAQ 明确写**：「TRAE 轻量版网页版的官方域名**不支持**以 iframe 方式嵌入到第三方网页中使用，
+  包括但不限于 TRAE 轻量版 (lite.trae.cn)、TRAE 编程轻量版 (code-lite.trae.cn)、企业管理后台等页面」。
+  也就是说，把项目页网址直接塞进 `<iframe>` 会显示空白 —— 这条路我试都不用试，直接避开。
+- **官方给的接入方式**是 **Web SDK（AI 编程）**、**Web SDK（低代码）**、**Chat SDK**，
+  部分类型支持 JavaScript / React 组件 / iframe 方式。
+  来源：<https://docs.coze.cn/guides_FAQ>、
+  <https://docs.coze.cn/developer_guides_vibe_coding_websdk>、
+  <https://docs.coze.cn/developer_guides_install_web_sdk>。
+- **顺带一个重要提醒**：扣子已更名为 TRAE 轻量版，`code.coze.cn` → `code-lite.trae.cn`
+  （2026-12-11 启用，旧网址过渡期到 **2027-01-07**，之后不再跳转）。
+  你截图里的「去新网站登录并使用」横幅就是这件事。SDK 的 CDN 域名也已换成 `lf-lite-trae.toscdn.com`。
 
-我没法直接登录你的扣子账号去点"发布"、也没法读取未公开的项目地址，
-所以**需要你帮我问它一次**：把下面这段提示词原样复制给「扣子编程」，
-把它回给你的结果贴给我，我就能把链接批量填进 `manifest.json`，网站那边立刻生效。
+### 我已经在网站里做好的两条通道
 
-> 截图里能看到的项目（我按截图原样列进网站，没有自行归类）：
-> 智课通教学助手、教智绘教学助手(副本)、思想汇报撰写助手网站、像素方块世界、
-> 个性化发音训练计划（名称被遮挡，按描述暂记）、SonicSight。
+| 通道 | 适合 | 需要什么 | 站内效果 | 风险 |
+|---|---|---|---|---|
+| **Chat SDK**（推荐先用） | 智能体对话 | `bot_id` + SDK 脚本地址 | 右下角悬浮对话球，点开即用 | **可不鉴权**（不传 `auth`），最适合纯静态站 |
+| **Web SDK (AI 编程)** | 完整应用界面 | `projectId` + `token` + SDK 脚本地址 | 弹窗内嵌完整交互界面 | token 写在前端会暴露，正式上线建议换 OAuth JWT 或用不鉴权的 Chat SDK |
+| **新窗口打开**（保底） | 任意 | 公开访问 URL | 跳到官方页面 | 无，但不是"嵌进网站" |
+
+网站代码已经实现：`client/src/components/AssistantEmbed.tsx` 会按 manifest 里的配置动态加载官方 SDK 并初始化，
+**你不需要改任何代码**，只要把参数填进 `client/public/courses/manifest.json`。
 
 ---
 
-## 复制这段给扣子编程
+## 二、需要你帮我做的一件事：把下面提示词发给扣子编程
+
+我登不进你的扣子账号、也看不到未发布项目的 ID，所以需要你去问它一次。
+把回结果贴给我，我来批量填 manifest（这就是咱俩"配合"的那一步）。
 
 ```
-我需要把当前空间里的 AI 项目全部嵌到一个外部静态网站里，请帮我做一次「可嵌入性盘点」。
+我在做一个纯静态网站（Vite + React，无后端、无 Coze 登录态），想把当前工作空间里
+的 AI 项目接进去。我已查过官方文档，知道 lite.trae.cn / code-lite.trae.cn 等官方域名
+不允许被 iframe 嵌入第三方网页，正确方式是 Web SDK(AI 编程) / Web SDK(低代码) / Chat SDK。
 
-背景：外部网站是 Vite + React 静态站，用 <iframe src="公开URL"> 或 <a href="公开URL"> 来接入，
-没有任何后端，也没有 Coze 的登录态。
+请帮我做一次「SDK 接入盘点」，逐项给出可直接填进前端配置的信息：
 
-请依次做这四件事：
+1. 列出当前工作空间 https://code-lite.trae.cn/w/7476810545460035610/projects
+   （旧地址 code.coze.cn 同 ID）里的全部项目：项目名、类型（AI 编程智能体 / 低代码应用 / 网页应用）、
+   ProjectId、bot_id（如果有）、是否已部署/发布。
 
-1. 列出当前工作空间（https://code.coze.cn/w/7476810545460035610/projects）里的全部项目。
-   对每个项目给出：项目名、项目类型（智能体 / 网页应用 / 通用）、项目描述、项目 ID。
+2. 对每个项目，告诉我应该走哪一种 SDK 渠道，以及**发布到该渠道的具体操作路径**
+   （从项目页哪个按钮进去、发布页面选哪个渠道、发布成功后在哪里点「安装」/「安装指引」）。
+   如果项目还没部署，明确说明需要先做哪一步。
 
-2. 逐项检查「发布状态」。未发布的项目，请明确告诉我发布入口在哪里、发布时需要选什么
-   （例如"发布为网页应用 / 公开发布 / 生成公开访问链接"），以及发布后链接长什么样。
-   已发布的项目，请给出完整的公开访问 URL。
+3. 给出**完整的 SDK 安装代码**（script 标签 + 初始化代码），并从中提取这几个字段：
+   scriptUrl（script 的 src）、projectId、botId、是否需要 token（needsToken）、
+   以及不鉴权时初始化代码该怎么改。
+   优先推荐 Chat SDK 的不鉴权方式（auth 不配置），因为静态站放 token 会泄露。
 
-3. 对每个公开 URL，判断它能否被第三方网站用 <iframe> 嵌入：
-   - 检查响应头 X-Frame-Options 和 Content-Security-Policy 的 frame-ancestors；
-   - 明确回答 可以嵌入 / 会被拒绝 / 无法判断；
-   - 如果被拒绝，说明有没有「允许嵌入域名」这类设置可以打开，或者是否只能新窗口打开。
+4. 如果某项目有可公开访问的独立网址（不是 lite.trae.cn / code-lite.trae.cn 官方域名），
+   也一并列出来，作为「新窗口打开」的链接。
 
-4. 把结果整理成下面这个 JSON 数组，除此之外不要输出多余解释，也不要补全或猜测任何链接：
+5. 把结果整理成下面的 JSON 数组，除此之外不要输出多余解释：
 
 [
   {
     "name": "项目名",
     "kind": "智能体",
-    "desc": "一句话描述",
-    "published": true,
-    "url": "https://...",
-    "iframe_allowed": "可以嵌入 | 会被拒绝 | 无法判断",
-    "note": "发布入口 / 需要打开的设置 / 其他注意事项"
+    "sdkType": "chat | web | lowcode | none",
+    "scriptUrl": "https://lf-lite-trae.toscdn.com/...",
+    "projectId": "",
+    "botId": "",
+    "needsToken": false,
+    "publicUrl": "",
+    "publishSteps": "从哪个按钮 → 选哪个渠道 → 哪里复制安装代码",
+    "note": "不确定或需要注意的地方"
   }
 ]
 
 严格要求：
-- 只对真实存在、且确实能打开的 URL 填 url 字段；拿不到就填 ""，并在 note 里写明原因。
-- 不要编造、推测或拼接任何 URL、ID、token。不确定就标"无法判断"。
-- 如果平台提供的是 bot_id + API token 而不是网页链接，请单独说明，并给出 Coze Web SDK / Chat SDK
-  的最小接入示例（含需要填到前端的字段名），不要假设我已有后端。
+- 不要编造、推测或拼接任何 URL、ProjectId、bot_id、token；拿不到就填空字符串并在 note 写明原因。
+- scriptUrl 必须是真实存在、可直接 <script src> 加载的 CDN 地址，并注明 SDK 版本号。
+- 如果 Chat SDK 能不鉴权使用，请明确说"不传 auth 即可"，不要默认塞 token。
+- 官方已更名，CDN/链接请用新域名 *.trae.cn / lf-lite-trae.toscdn.com，不要用已下线的 lf-cdn.coze.cn。
 ```
 
 ---
 
-## 拿到结果之后
+## 三、拿到结果后怎么填（我来做，你也可以自己改）
 
-**交给我的部分**（你只要把 Coze 回的 JSON 贴给我）：
-- 我把 `url` 批量写进 `client/public/courses/manifest.json` 的 `assistants[].url`；
-- 顺便把 `desc` / `kind` 对齐成项目里的真实名称（现在 a05 是暂记名）；
-- 如果某项 `iframe_allowed` 是"会被拒绝"，我会把那张卡片的「站内打开」改成不可用，只留「新窗口」，
-  避免用户点进去看到空白。
+`client/public/courses/manifest.json` 里每个 `assistants[]` 都有这个结构：
 
-**你自己也能改**：manifest.json 是纯文本，找到 `"assistants"` 数组，把对应项的 `"url": ""` 填上链接，
-保存后推送（或本地直接刷新）即可，不用重新构建。
+```json
+"sdk": {
+  "type": "chat",
+  "scriptUrl": "https://lf-lite-trae.toscdn.com/obj/unpkg/flow-platform/chat-app-sdk/<版本>/libs/cn/index.js",
+  "projectId": "",
+  "botId": "智能体的 bot_id",
+  "token": ""
+},
+"url": "可公开访问的独立网址（可选）"
+```
+
+- `type` 填 `"chat"` 或 `"web"`；`"web"` 时填 `projectId`（必要时 `token`）；`"chat"` 时填 `botId`。
+- `url` 只用于「新窗口打开」，官方域名填了也不会被 iframe。
+- **manifest 是运行时读取的**：改完保存并推送，刷新网页即生效，不用重新构建。
+
+### 各通道的官方代码形态（备查）
+
+**Chat SDK**（文档标注 `auth` 不配置即不鉴权）：
+
+```html
+<script src="https://lf-lite-trae.toscdn.com/obj/unpkg/flow-platform/chat-app-sdk/1.2.0-beta.20/libs/cn/index.js"></script>
+<script>
+  new CozeWebSDK.WebChatClient({
+    config: { type: 'bot', bot_id: '你的bot_id', isIframe: false },
+    ui: { base: { lang: 'zh-CN', layout: 'pc' } }
+  });
+</script>
+```
+> `1.2.0-beta.20` 是文档示例版本，请以「安装指引」里给的最新版本为准。
+
+**Web SDK (AI 编程)**：
+
+```html
+<script src="https://lf-lite-trae.toscdn.com/obj/unpkg/latest/coze/web-sdk/dist/js-umd/index.min.js"></script>
+<script>
+  cozeWebSDK.init({
+    projectId: '你的projectId',
+    token: '你的token',          // 或 refreshToken
+    container: document.getElementById('容器'),
+    theme: 'light'
+  });
+</script>
+```
+> `projectId` 也能从项目详情页地址拿：`https://code-lite.trae.cn/p/:projectId/xxxx`。
+> token 权限需含 `convertFileType`、`uploadFileToStorage`、`getMetadata(VibeProject)`、`run(VibeProject)`。
 
 ---
 
-## 如果 Coze 只给 bot_id / API token
+## 四、关于"操作课程"
 
-静态站没有后端，**不要把 token 写进前端代码**（会泄露）。
-两条可行路径：
-
-1. **优先**：让 Coze 帮你"发布为网页应用"，拿到公开 URL → 走上面的 iframe / 新窗口方案。
-2. **备选**：Coze 的 **Web SDK / Chat SDK（发布到网页聊天组件）**通常会给一段
-   `<script>` + 初始化代码，里面用的是公开的 bot_id（不是密钥）。
-   把这段代码给我，我可以做成一个 `AssistantChat.tsx` 组件挂在智能体页面，
-   以悬浮聊天窗的形式出现，不需要 iframe，也不用后端。
-
----
-
-## 关于"操作课程"
-
-我在素材里找到了 4 个**操作视频**（教老师怎么操作智能体的），已经全部放进智能体页的「操作课程」区：
+我在素材里找到了 **4 个操作视频**（教老师怎么操作智能体的），已全部放进智能体页的「操作课程」区：
 
 | 文件 | 大小 | 对应助手 |
 |---|---|---|
@@ -101,5 +146,12 @@
 | `op-03.mp4` | 39.7 MB | 教智绘教学助手（基础交互） |
 | `op-04.mp4` | 88.5 MB | 中小学语文课文音视频素材智能检索助手 |
 
-每个都能在线播放 / 下载，卡片里还能展开演示文稿、成果图等配套资料。
+每个都能在线播放 / 下载，卡片内还能展开演示文稿、成果图等配套资料。
 上传方式见 `docs/ASSET_UPLOAD_CHECKLIST.md` 和 `docs/GITHUB_SETUP.md` 第 4 步。
+
+---
+
+## 五、按截图原样列出的 6 个项目（未做主观分类）
+
+智课通教学助手、教智绘教学助手(副本)、思想汇报撰写助手网站、像素方块世界、
+个性化发音训练计划（截图里名称被遮挡，按描述暂记，待 Coze 回结果后订正）、SonicSight。

@@ -122,6 +122,16 @@ def main() -> int:
         ],
     }
 
+    # 站内嵌入用的官方 SDK 配置（由 docs/COZE_HANDOFF.md 的提示词拿回后填写）
+    for a in manifest["assistants"]:
+        a["sdk"] = {
+            "type": "",
+            "scriptUrl": "",
+            "projectId": "",
+            "botId": "",
+            "token": "",
+        }
+
     upload_rows: list[tuple[str, str, str, str]] = []  # 目标文件名, 原始文件, 大小, 用途
 
     def add_attachment(name: str, path: Path, bucket: list, prefix: str, idx: list[int]):

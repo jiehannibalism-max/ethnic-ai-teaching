@@ -11,7 +11,7 @@
 
 - **托管**：已配好 GitHub Actions 自动构建并部署 GitHub Pages，见 [`docs/GITHUB_SETUP.md`](./docs/GITHUB_SETUP.md)（手把手，含需要你操作的 3 步）。
 - **课程**：`client/public/courses/manifest.json` 是运行时资源清单；课程页新增「全部课程」区，**8 个课程视频扁平平铺、不做主观分类**，可播放 / 下载，卡片内可展开 34 个配套资料。
-- **智能体**：智能体页列出扣子编程（TRAE 轻量版）的 6 个项目，支持站内 iframe 打开 / 新窗口打开；并新增「操作课程」区（4 个操作视频，可播放 / 下载）。接入方式见 [`docs/COZE_HANDOFF.md`](./docs/COZE_HANDOFF.md)。
+- **智能体**：智能体页列出扣子编程（TRAE 轻量版）的 6 个项目，支持官方 Web SDK / Chat SDK 站内嵌入 + 新窗口打开；并新增「操作课程」区（4 个操作视频，可播放 / 下载）。官方域名不允许 iframe，接入方式见 [`docs/COZE_HANDOFF.md`](./docs/COZE_HANDOFF.md)。
 - **大文件**：视频共约 3 GB，超过 GitHub 仓库单文件 100 MB 上限，故走 **Release 附件 + manifest 外链**。上传对照表见 [`docs/ASSET_UPLOAD_CHECKLIST.md`](./docs/ASSET_UPLOAD_CHECKLIST.md)。
 
 剩余待办（不影响部署）：

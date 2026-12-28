@@ -326,7 +326,14 @@
       "kind": "智能体",
       "desc": "智课通·动态教学助手：中小学教师的 AI 教学升级工具，一键生成教学内容",
       "url": "",
-      "source": "扣子编程 / TRAE 轻量版项目列表"
+      "source": "扣子编程 / TRAE 轻量版项目列表",
+      "sdk": {
+        "type": "",
+        "scriptUrl": "",
+        "projectId": "",
+        "botId": "",
+        "token": ""
+      }
     },
     {
       "id": "a02",
@@ -334,7 +341,14 @@
       "kind": "智能体",
       "desc": "将中小学全部教学内容，从传统静态展示转化为可视化呈现",
       "url": "",
-      "source": "扣子编程 / TRAE 轻量版项目列表"
+      "source": "扣子编程 / TRAE 轻量版项目列表",
+      "sdk": {
+        "type": "",
+        "scriptUrl": "",
+        "projectId": "",
+        "botId": "",
+        "token": ""
+      }
     },
     {
       "id": "a03",
@@ -342,7 +356,14 @@
       "kind": "通用",
       "desc": "思想汇报智能生成工具，结合社会热点与思想文书要求",
       "url": "",
-      "source": "扣子编程 / TRAE 轻量版项目列表"
+      "source": "扣子编程 / TRAE 轻量版项目列表",
+      "sdk": {
+        "type": "",
+        "scriptUrl": "",
+        "projectId": "",
+        "botId": "",
+        "token": ""
+      }
     },
     {
       "id": "a04",
@@ -350,7 +371,14 @@
       "kind": "网页应用 / 演示项目",
       "desc": "3D 像素网页游戏",
       "url": "",
-      "source": "扣子编程 / TRAE 轻量版项目列表"
+      "source": "扣子编程 / TRAE 轻量版项目列表",
+      "sdk": {
+        "type": "",
+        "scriptUrl": "",
+        "projectId": "",
+        "botId": "",
+        "token": ""
+      }
     },
     {
       "id": "a05",
@@ -358,7 +386,14 @@
       "kind": "智能体",
       "desc": "根据评估 Agent 的诊断结果，输出针对家长/老师/孩子的个性化发音训练计划（含分级训练动作、训练周期、成功标准）",
       "url": "",
-      "source": "扣子编程 / TRAE 轻量版项目列表（截图中名称被遮挡，此处按描述暂记）"
+      "source": "扣子编程 / TRAE 轻量版项目列表（截图中名称被遮挡，此处按描述暂记）",
+      "sdk": {
+        "type": "",
+        "scriptUrl": "",
+        "projectId": "",
+        "botId": "",
+        "token": ""
+      }
     },
     {
       "id": "a06",
@@ -366,7 +401,14 @@
       "kind": "智能体",
       "desc": "基于 Cued Speech 的中文口语训练系统",
       "url": "",
-      "source": "扣子编程 / TRAE 轻量版项目列表"
+      "source": "扣子编程 / TRAE 轻量版项目列表",
+      "sdk": {
+        "type": "",
+        "scriptUrl": "",
+        "projectId": "",
+        "botId": "",
+        "token": ""
+      }
     }
   ]
 }

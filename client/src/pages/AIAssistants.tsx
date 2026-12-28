@@ -18,6 +18,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import ResourceSection from "@/components/ResourceSection";
+import AssistantEmbed from "@/components/AssistantEmbed";
 import {
   EMPTY_MANIFEST,
   loadManifest,
@@ -26,7 +27,7 @@ import {
 } from "@/lib/manifest";
 
 const COZE_HINT =
-  "在扣子编程 / TRAE 轻量版里打开项目 → 发布 → 复制公开访问链接，填到 client/public/courses/manifest.json 的 assistants[].url，保存推送后这里就能直接打开。";
+  "官方文档明确：code-lite.trae.cn / code.coze.cn 等官方域名不允许被 iframe 嵌入第三方网页。站内接入必须走官方 Web SDK(AI 编程) 或 Chat SDK：在项目里点发布 → 选择 Web SDK / Chat SDK 渠道 → 复制安装代码，把 scriptUrl 和 projectId 或 bot_id 填进 client/public/courses/manifest.json 的 assistants[].sdk。";
 
 export default function AIAssistants() {
   const [manifest, setManifest] = useState<Manifest>(EMPTY_MANIFEST);
@@ -47,7 +48,10 @@ export default function AIAssistants() {
     }
   };
 
-  const linked = manifest.assistants.filter((a) => a.url.trim()).length;
+  const linked = manifest.assistants.filter(
+    (a) => (a.url || "").trim() || (a.sdk && a.sdk.type)
+  ).length;
+  const sdkReady = manifest.assistants.filter((a) => a.sdk && a.sdk.type).length;
 
   return (
     <div>
@@ -91,7 +95,7 @@ export default function AIAssistants() {
               </p>
             </div>
             <Badge variant="outline" className="text-xs shrink-0">
-              {linked}/{manifest.assistants.length} 已填发布地址
+              {linked}/{manifest.assistants.length} 已接入 · SDK 站内嵌入 {sdkReady}
             </Badge>
           </div>
 
@@ -100,8 +104,8 @@ export default function AIAssistants() {
               <AlertCircle className="w-4 h-4 mt-0.5 shrink-0 text-amber-600" />
               <div className="leading-relaxed flex-1">
                 <p>
-                  智能体需要先在扣子编程里「发布」拿到公开链接，才能嵌到本站。
-                  未填链接的卡片会显示待配置状态。
+                  官方域名不允许被 iframe 嵌进第三方网页，所以「站内打开」走官方
+                  Web SDK / Chat SDK；「新窗口」走公开链接。未配置的卡片会显示待配置状态。
                 </p>
                 <Button
                   size="sm"
@@ -118,7 +122,8 @@ export default function AIAssistants() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {manifest.assistants.map((a) => {
-              const hasUrl = !!a.url.trim();
+              const hasUrl = !!(a.url || "").trim();
+              const hasSdk = !!(a.sdk && a.sdk.type);
               return (
                 <Card key={a.id} className="h-full border-border/50 hover:border-primary/25 transition-colors">
                   <CardContent className="p-5 flex flex-col h-full">
@@ -141,25 +146,29 @@ export default function AIAssistants() {
                     </p>
 
                     <div className="flex items-center gap-2 pt-3 border-t border-border/50">
-                      {hasUrl ? (
-                        <>
-                          <Button
-                            size="sm"
-                            className="text-xs h-8"
-                            onClick={() => setEmbed(a)}
-                          >
-                            <MonitorPlay className="w-3.5 h-3.5 mr-1.5" />
-                            站内打开
-                          </Button>
-                          <Button size="sm" variant="outline" className="text-xs h-8" asChild>
-                            <a href={a.url} target="_blank" rel="noopener noreferrer">
-                              <ExternalLink className="w-3.5 h-3.5 mr-1.5" />
-                              新窗口
-                            </a>
-                          </Button>
-                        </>
-                      ) : (
-                        <span className="text-xs text-muted-foreground">发布地址待配置</span>
+                      {hasSdk && (
+                        <Button
+                          size="sm"
+                          className="text-xs h-8"
+                          onClick={() => setEmbed(a)}
+                        >
+                          <MonitorPlay className="w-3.5 h-3.5 mr-1.5" />
+                          站内打开
+                        </Button>
+                      )}
+                      {hasUrl && (
+                        <Button size="sm" variant={hasSdk ? "outline" : "default"} className="text-xs h-8" asChild>
+                          <a href={a.url} target="_blank" rel="noopener noreferrer">
+                            <ExternalLink className="w-3.5 h-3.5 mr-1.5" />
+                            新窗口
+                          </a>
+                        </Button>
+                      )}
+                      {!hasSdk && !hasUrl && (
+                        <span className="text-xs text-muted-foreground">发布地址 / SDK 待配置</span>
+                      )}
+                      {hasUrl && !hasSdk && (
+                        <span className="text-[11px] text-muted-foreground ml-auto">仅新窗口</span>
                       )}
                     </div>
                   </CardContent>
@@ -181,28 +190,33 @@ export default function AIAssistants() {
         />
       </div>
 
-      {/* 站内 iframe 打开（部分平台会拒绝被嵌入，故同时提供新窗口） */}
+      {/* 站内打开：优先官方 SDK；仅有公开链接时尝试 iframe（官方域名会拒绝，保底新窗口） */}
       <Dialog open={embed !== null} onOpenChange={(open) => !open && setEmbed(null)}>
         <DialogContent className="max-w-5xl">
           <DialogHeader>
             <DialogTitle className="text-base pr-6">{embed?.name}</DialogTitle>
             <DialogDescription className="text-xs">
-              若这里显示空白或被拒绝，说明该平台不允许被 iframe 嵌入，请点「新窗口」按钮打开。
+              {embed?.sdk?.type
+                ? "通过 TRAE 轻量版官方 Web SDK / Chat SDK 在站内加载。"
+                : "官方域名不允许被 iframe 嵌入第三方网页，这里可能显示空白，请改用「新窗口打开」。"}
             </DialogDescription>
           </DialogHeader>
-          {embed && (
-            <div className="rounded-lg border border-border/60 overflow-hidden bg-muted/30">
-              <iframe
-                key={embed.url}
-                src={embed.url}
-                title={embed.name}
-                className="w-full h-[65vh] border-0"
-                allow="clipboard-write; microphone; camera; fullscreen"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
-          )}
-          {embed && (
+          {embed &&
+            (embed.sdk?.type ? (
+              <AssistantEmbed assistant={embed} />
+            ) : (
+              <div className="rounded-lg border border-border/60 overflow-hidden bg-muted/30">
+                <iframe
+                  key={embed.url}
+                  src={embed.url}
+                  title={embed.name}
+                  className="w-full h-[65vh] border-0"
+                  allow="clipboard-write; microphone; camera; fullscreen"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+            ))}
+          {embed && !!(embed.url || "").trim() && (
             <div className="flex justify-end">
               <Button size="sm" variant="outline" asChild>
                 <a href={embed.url} target="_blank" rel="noopener noreferrer">

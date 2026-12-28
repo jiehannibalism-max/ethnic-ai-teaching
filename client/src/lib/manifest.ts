@@ -14,13 +14,28 @@ export interface ResourceItem {
   attachments: Attachment[];
 }
 
+export interface AssistantSdk {
+  /** "web" = Web SDK(AI 编程)，"chat" = Chat SDK，"" = 未配置 */
+  type: "" | "web" | "chat";
+  /** 官方 SDK 的 CDN 地址，从扣子「安装指引」里复制 */
+  scriptUrl: string;
+  /** Web SDK(AI 编程) 的 ProjectId */
+  projectId: string;
+  /** Chat SDK 的 bot_id */
+  botId: string;
+  /** 可选：PAT / OAuth token。静态站填了会暴露在前端，建议优先用不鉴权的 Chat SDK */
+  token: string;
+}
+
 export interface AssistantItem {
   id: string;
   name: string;
   kind: string;
   desc: string;
-  /** 发布后的公开访问地址；填了就可以站内 iframe 嵌入或跳转打开 */
+  /** 发布后的公开访问地址；用于新窗口打开（官方域名不允许被 iframe 嵌入） */
   url: string;
+  /** 站内嵌入用的官方 SDK 配置 */
+  sdk: AssistantSdk;
   source: string;
 }
 
