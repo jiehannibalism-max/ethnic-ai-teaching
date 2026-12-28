@@ -1,5 +1,11 @@
 # 智能体接入：给「扣子编程 / TRAE 轻量版」的交接说明
 
+> ## 当前进展（2026-12-28）
+>
+> - 网站已上线：<https://jiehannibalism-max.github.io/ethnic-ai-teaching/assistants> — 见 [`GITHUB_SETUP.md`](./GITHUB_SETUP.md) 顶部
+> - 智能体页已做好：6 个智能体平铺在「全部智能体」，下方「操作课程」区 4 个操作视频可播放 / 下载
+> - **下一步只差你操作**：把第二节那段提示词发给扣子编程（TRAE 轻量版），把它返回的 JSON 贴给助手，助手会把 `scriptUrl` / `projectId` / `botId` 填进 `manifest.json` 并推送上线
+
 ## 一、先给结论：直接 iframe 行不通，但官方给了正规通道
 
 查证了官方文档（2026-12-28）：

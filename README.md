@@ -3,11 +3,15 @@
 > 中央民族大学大学生创新创业训练计划项目
 > 项目负责人：解嘉怡 · 指导教师：魏顺平老师
 
-## 当前状态：可部署、可演示（约 95%）
+## 当前状态：已上线 GitHub Pages（2026-12-28）
 
-✅ **本版本可以直接部署上线**。基础设施层、5 个核心页面深度改造（持久化、对话框、过滤、图片兜底）、其余页面动画降级、部署文档均已完成。
+- **线上地址**：<https://jiehannibalism-max.github.io/ethnic-ai-teaching/>
+- **GitHub 仓库**：<https://github.com/jiehannibalism-max/ethnic-ai-teaching>
+- **课程资源**：已上传到 Release `course-assets`（重复副本按内容去重，20 个附件，约 1.57 GB）；8K HEVC 课程视频已转码为 1080p H.264 以适配浏览器播放
+- **本地运行**：在 E 盘工作副本 `E:\Important\Documents\Trae-CN\temp_20261228_01\ethnic-ai-teaching` 中执行 `npm run preview`（或 `npm run dev`）
+- **仍待人工完成**：智能体站内嵌入参数需要你按 `docs/COZE_HANDOFF.md` 把提示词发给扣子编程（TRAE 轻量版），拿回 `scriptUrl` / `projectId` / `botId` 后填进 `client/public/courses/manifest.json`
 
-### 本轮新增：GitHub 托管 + 真实课程 / 智能体内容
+### 页面内容：GitHub 托管 + 真实课程 / 智能体
 
 - **托管**：已配好 GitHub Actions 自动构建并部署 GitHub Pages，见 [`docs/GITHUB_SETUP.md`](./docs/GITHUB_SETUP.md)（手把手，含需要你操作的 3 步）。
 - **课程**：`client/public/courses/manifest.json` 是运行时资源清单；课程页新增「全部课程」区，**8 个课程视频扁平平铺、不做主观分类**，可播放 / 下载，卡片内可展开 34 个配套资料。

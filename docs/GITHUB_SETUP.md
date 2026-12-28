@@ -1,5 +1,15 @@
 # 把网站托管到 GitHub（手把手）
 
+> ## 当前进展（2026-12-28 已由助手完成）
+>
+> - 代码已推送到 <https://github.com/jiehannibalism-max/ethnic-ai-teaching>（`main` 分支）
+> - GitHub Pages 已开启（Source = GitHub Actions），线上地址：<https://jiehannibalism-max.github.io/ethnic-ai-teaching/>
+> - Release `course-assets` 已创建并上传去重后的 20 个附件（约 1.57 GB），`manifest.json` 的 `releaseBase` 与 `configured: true` 已配置
+> - 8K HEVC 的原视频已转码为 1080p H.264（普通浏览器可直接播放）
+> - 下面的手把手步骤保留作备忘 / 以后重新建仓库时参考，**现在不需要再操作建仓库与开启 Pages**
+>
+> ---
+
 > 我（WorkBuddy）已经把代码、自动部署配置、资源清单全部准备好了，本机也建好了 git 仓库并做了首次提交。
 > 剩下**必须你来做**的只有 3 件事：在 GitHub 上建仓库、把代码推上去、打开 Pages 开关。
 > 全程不需要懂命令行，推荐用 GitHub Desktop 图形界面。
