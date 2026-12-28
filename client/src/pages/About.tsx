@@ -31,7 +31,7 @@ const teamMembers = [
     desc: "负责项目整体规划、课程设计与协调推进",
   },
   {
-    name: "魏改",
+    name: "魏顺平",
     role: "指导教师",
     dept: "教育学院",
     avatar: "魏",
