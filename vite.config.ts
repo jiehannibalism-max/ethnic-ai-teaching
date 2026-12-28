@@ -42,9 +42,12 @@ export default defineConfig({
   server: {
     host: "0.0.0.0",
     port: 5173,
+    // 云端预览 / 反向代理域名
+    allowedHosts: true,
   },
   preview: {
     host: "0.0.0.0",
     port: 4173,
+    allowedHosts: true,
   },
 });
