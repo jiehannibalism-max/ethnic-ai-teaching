@@ -144,6 +144,7 @@ git push -u origin main
 | 点播放一直转圈 | Release 附件名和 manifest 里的 `file` 不一致，对照 `docs/ASSET_UPLOAD_CHECKLIST.md` 检查 |
 | 推送要密码 / 提示登录状态过期 | 用 PAT 代替密码（见第 2 步方式 B），或直接用 GitHub Desktop |
 | 想绑自己的域名 | 在 Pages 设置里填 Custom domain，并把 workflow 里 `VITE_BASE` 改成 `/` |
+| 本机 `npm install` 报 ECONNRESET / SSL 握手失败 | 我这边（WorkBuddy 运行环境）的代理拦截了 npm registry，所以**本机没能跑 `npm run build`**。但你不需要在本地构建：GitHub Actions 在云端执行 `npm ci` + `npm run build`，网络正常。若 Actions 里构建报错，把日志贴给我，我来修代码。你本机网络正常的话也可以自己跑一次 `npm install && npm run build` 验证 |
 
 ---
 
