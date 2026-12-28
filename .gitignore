@@ -11,6 +11,16 @@ dist-ssr
 client/public/courses/videos/
 client/public/courses/files/
 
+# 应用预览用的构建产物（npm run build 生成后放到根目录，供预览读取）
+/index.html
+/assets/
+/images/
+/courses/
+/favicon.svg
+/og-image.svg
+/robots.txt
+/_redirects
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
