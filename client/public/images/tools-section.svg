@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="toolsBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f6e56"/>
+      <stop offset="100%" stop-color="#1d9e75"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#toolsBg)"/>
+  <!-- 工具图标网格 -->
+  <g fill="#ffffff" opacity="0.12">
+    <rect x="120" y="120" width="120" height="120" rx="20"/>
+    <rect x="320" y="120" width="120" height="120" rx="20"/>
+    <rect x="520" y="120" width="120" height="120" rx="20"/>
+    <rect x="720" y="120" width="120" height="120" rx="20"/>
+    <rect x="920" y="120" width="120" height="120" rx="20"/>
+
+    <rect x="220" y="320" width="120" height="120" rx="20"/>
+    <rect x="420" y="320" width="120" height="120" rx="20"/>
+    <rect x="620" y="320" width="120" height="120" rx="20"/>
+    <rect x="820" y="320" width="120" height="120" rx="20"/>
+
+    <rect x="120" y="520" width="120" height="120" rx="20"/>
+    <rect x="320" y="520" width="120" height="120" rx="20"/>
+    <rect x="520" y="520" width="120" height="120" rx="20"/>
+    <rect x="720" y="520" width="120" height="120" rx="20"/>
+    <rect x="920" y="520" width="120" height="120" rx="20"/>
+  </g>
+  <!-- 中心高亮 -->
+  <circle cx="600" cy="400" r="80" fill="#ffd966" opacity="0.25"/>
+  <circle cx="600" cy="400" r="50" fill="#ffffff" opacity="0.4"/>
+</svg>

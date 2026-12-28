@@ -1,0 +1,235 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Noto Sans SC", "DM Sans", system-ui, sans-serif;
+  --font-display: "DM Sans", "Noto Sans SC", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Custom brand colors */
+  --color-ocean: oklch(0.35 0.08 245);
+  --color-ocean-light: oklch(0.45 0.1 245);
+  --color-warm: oklch(0.65 0.18 45);
+  --color-warm-light: oklch(0.75 0.15 45);
+  --color-teal: oklch(0.55 0.12 175);
+  --color-teal-light: oklch(0.65 0.1 175);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.98 0.002 250);
+  --foreground: oklch(0.18 0.02 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.02 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.02 250);
+  --primary: oklch(0.35 0.08 245);
+  --primary-foreground: oklch(0.98 0.002 250);
+  --secondary: oklch(0.95 0.005 245);
+  --secondary-foreground: oklch(0.35 0.06 245);
+  --muted: oklch(0.96 0.003 250);
+  --muted-foreground: oklch(0.5 0.02 250);
+  --accent: oklch(0.94 0.008 245);
+  --accent-foreground: oklch(0.25 0.06 245);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.92 0.005 250);
+  --input: oklch(0.92 0.005 250);
+  --ring: oklch(0.45 0.1 245);
+  --chart-1: oklch(0.35 0.08 245);
+  --chart-2: oklch(0.65 0.18 45);
+  --chart-3: oklch(0.55 0.12 175);
+  --chart-4: oklch(0.45 0.1 245);
+  --chart-5: oklch(0.75 0.15 45);
+}
+
+.dark {
+  --background: oklch(0.15 0.01 250);
+  --foreground: oklch(0.95 0.005 250);
+  --card: oklch(0.2 0.015 250);
+  --card-foreground: oklch(0.95 0.005 250);
+  --popover: oklch(0.2 0.015 250);
+  --popover-foreground: oklch(0.95 0.005 250);
+  --primary: oklch(0.65 0.12 245);
+  --primary-foreground: oklch(0.15 0.01 250);
+  --secondary: oklch(0.25 0.02 250);
+  --secondary-foreground: oklch(0.95 0.005 250);
+  --muted: oklch(0.22 0.015 250);
+  --muted-foreground: oklch(0.65 0.02 250);
+  --accent: oklch(0.28 0.025 250);
+  --accent-foreground: oklch(0.95 0.005 250);
+  --destructive: oklch(0.65 0.2 27);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.28 0.02 250);
+  --input: oklch(0.28 0.02 250);
+  --ring: oklch(0.55 0.1 245);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    cursor: pointer;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+  /* 移除 iOS Safari 输入框默认样式 */
+  input, textarea, select {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+
+  .gradient-ocean {
+    background: linear-gradient(135deg, oklch(0.35 0.08 245) 0%, oklch(0.28 0.06 260) 100%);
+  }
+
+  .gradient-warm {
+    background: linear-gradient(135deg, oklch(0.65 0.18 45) 0%, oklch(0.6 0.2 30) 100%);
+  }
+
+  .gradient-teal {
+    background: linear-gradient(135deg, oklch(0.55 0.12 175) 0%, oklch(0.5 0.1 190) 100%);
+  }
+
+  .gradient-subtle {
+    background: linear-gradient(180deg, oklch(0.98 0.002 250) 0%, oklch(0.96 0.005 245) 100%);
+  }
+
+  .glass-card {
+    background: oklch(1 0 0 / 70%);
+    backdrop-filter: blur(12px);
+    border: 1px solid oklch(1 0 0 / 30%);
+  }
+
+  .dark .glass-card {
+    background: oklch(0.2 0.015 250 / 70%);
+    border: 1px solid oklch(0.3 0.02 250 / 30%);
+  }
+
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, oklch(0.85 0.01 245), transparent);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(0.96 0.003 250);
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.75 0.02 250);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.6 0.03 250);
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: oklch(0.22 0.015 250);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: oklch(0.4 0.02 250);
+}
+
+/* 减少动画偏好（系统级 + 低端设备） */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 仅屏幕阅读器可见 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
