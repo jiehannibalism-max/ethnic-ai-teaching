@@ -19,25 +19,9 @@ export default defineConfig({
   build: {
     outDir: "../dist",
     emptyOutDir: true,
-    // 边疆网络环境下，分包减小单文件体积
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          "react-vendor": ["react", "react-dom", "wouter"],
-          "ui-vendor": [
-            "@radix-ui/react-dialog",
-            "@radix-ui/react-tabs",
-            "@radix-ui/react-tooltip",
-            "@radix-ui/react-progress",
-            "@radix-ui/react-avatar",
-          ],
-          "motion-vendor": ["framer-motion"],
-          "icons-vendor": ["lucide-react"],
-        },
-      },
-    },
-    // 提高 chunk 大小警告阈值
-    chunkSizeWarningLimit: 600,
+    // 不再手工切 react/ui/icons 分包：循环 chunk 会导致线上首次加载时 lucide 图标表尚未初始化，
+    // 整站白屏（Cannot set properties of undefined (setting 'Activity')）。
+    chunkSizeWarningLimit: 1200,
   },
   server: {
     host: "0.0.0.0",

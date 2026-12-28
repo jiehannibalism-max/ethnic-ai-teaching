@@ -12,6 +12,7 @@
     docs/ASSET_UPLOAD_CHECKLIST.md           上传到 GitHub Release 时的文件名对照表
 """
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -67,7 +68,7 @@ def main() -> int:
         "releaseBase": "https://github.com/OWNER/REPO/releases/download/course-assets/",
         "localBase": "",
         "configured": False,
-        "note": "上线：把 releaseBase 里的 OWNER/REPO 改成你的 GitHub 用户名和仓库名，并把 configured 改成 true。本地预览：把视频复制到 client/public/courses/videos/ 后，把 localBase 填成 /courses/videos/ 即可播放（该目录已被 git 忽略）。",
+        "note": "上线：把 releaseBase 里的 OWNER/REPO 改成你的 GitHub 用户名和仓库名，并把 configured 改成 true。重复素材按内容哈希共用同一个附件名。本地预览：把视频复制到 client/public/courses/videos/ 后，把 localBase 填成 /courses/videos/ 即可播放（该目录已被 git 忽略）。",
         "courses": [],
         "assistantCourses": [],
         "assistants": [
@@ -133,18 +134,33 @@ def main() -> int:
         }
 
     upload_rows: list[tuple[str, str, str, str]] = []  # 目标文件名, 原始文件, 大小, 用途
+    # 素材目录里存在重复文件夹/重复副本（如视频1与视频3、视频3与视频5），
+    # 按内容哈希复用同一个上传文件名，避免把同样的 1.5GB 再传一遍。
+    hash_to_target: dict[str, str] = {}
+
+    def content_hash(path: Path) -> str:
+        h = hashlib.sha256()
+        with path.open("rb") as f:
+            for chunk in iter(lambda: f.read(1024 * 1024), b""):
+                h.update(chunk)
+        return h.hexdigest()
 
     def add_attachment(name: str, path: Path, bucket: list, prefix: str, idx: list[int]):
-        ext = path.suffix.lower()
-        target = f"{prefix}-{idx[0]:02d}{ext}"
-        idx[0] += 1
+        h = content_hash(path)
+        if h in hash_to_target:
+            target = hash_to_target[h]
+        else:
+            ext = path.suffix.lower()
+            target = f"{prefix}-{idx[0]:02d}{ext}"
+            idx[0] += 1
+            hash_to_target[h] = target
+            upload_rows.append((target, str(path), human_size(path.stat().st_size), "配套资料"))
         bucket.append({
             "name": name or path.name,
             "file": target,
             "size": human_size(path.stat().st_size),
             "source": str(path),
         })
-        upload_rows.append((target, str(path), human_size(path.stat().st_size), "配套资料"))
 
     course_idx = [1]
     op_idx = [1]
@@ -158,15 +174,23 @@ def main() -> int:
         if len(rel.parts) > 1:
             title = f"{rel.parts[0]} / {v.stem}"
 
+        logical_target = f"op-{op_idx[0]:02d}.mp4" if is_op else f"course-{course_idx[0]:02d}.mp4"
+        vh = content_hash(v)
+        if vh in hash_to_target:
+            file_name = hash_to_target[vh]
+        else:
+            file_name = logical_target
+            hash_to_target[vh] = file_name
+            upload_rows.append((file_name, str(v), human_size(v.stat().st_size), "操作课程" if is_op else "课程视频"))
+
         entry = {
             "id": ("op" if is_op else "c") + f"{op_idx[0] if is_op else course_idx[0]:02d}",
             "title": title,
-            "file": f"op-{op_idx[0]:02d}.mp4" if is_op else f"course-{course_idx[0]:02d}.mp4",
+            "file": file_name,
             "size": human_size(v.stat().st_size),
             "source": str(v),
             "attachments": [],
         }
-        upload_rows.append((entry["file"], str(v), entry["size"], "操作课程" if is_op else "课程视频"))
 
         # 同目录配套资料
         for sibling in sorted(v.parent.iterdir()):
@@ -204,6 +228,7 @@ def main() -> int:
         "",
         "> 由 `python scripts/build_manifest.py` 自动生成，请勿手工改文件名。",
         "> 大视频超过 GitHub 仓库单文件 100MB 上限，所以走 **Release 附件**（单个上限 2GB，免费）。",
+        "> 重复副本按内容哈希去重，多个课程 / 资料共用同一个附件名，避免重复上传。",
         "",
         "## 操作步骤",
         "",

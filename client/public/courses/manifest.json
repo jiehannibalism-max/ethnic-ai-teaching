@@ -1,8 +1,8 @@
 {
-  "releaseBase": "https://github.com/OWNER/REPO/releases/download/course-assets/",
+  "releaseBase": "https://github.com/jiehannibalism-max/ethnic-ai-teaching/releases/download/course-assets/",
   "localBase": "",
-  "configured": false,
-  "note": "上线：把 releaseBase 里的 OWNER/REPO 改成你的 GitHub 用户名和仓库名，并把 configured 改成 true。本地预览：把视频复制到 client/public/courses/videos/ 后，把 localBase 填成 /courses/videos/ 即可播放（该目录已被 git 忽略）。",
+  "configured": true,
+  "note": "上线：把 releaseBase 里的 OWNER/REPO 改成你的 GitHub 用户名和仓库名，并把 configured 改成 true。重复素材按内容哈希共用同一个附件名。本地预览：把视频复制到 client/public/courses/videos/ 后，把 localBase 填成 /courses/videos/ 即可播放（该目录已被 git 忽略）。",
   "courses": [
     {
       "id": "c01",
@@ -61,19 +61,19 @@
       "attachments": [
         {
           "name": "AI角色扮演在课堂中的实战运用_原文.docx",
-          "file": "att-08.docx",
+          "file": "att-06.docx",
           "size": "5.8 MB",
           "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\教学视频1-5 腾讯会议记录章节纪要，全文，思维导图\\视频2\\AI角色扮演在课堂中的实战运用_原文.docx"
         },
         {
           "name": "AI角色扮演在课堂中的实战运用_导读.docx",
-          "file": "att-09.docx",
+          "file": "att-07.docx",
           "size": "6.2 MB",
           "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\教学视频1-5 腾讯会议记录章节纪要，全文，思维导图\\视频2\\AI角色扮演在课堂中的实战运用_导读.docx"
         },
         {
           "name": "AI角色扮演在课堂中的实战运用_思维导图.xmind",
-          "file": "att-10.xmind",
+          "file": "att-08.xmind",
           "size": "20 KB",
           "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\教学视频1-5 腾讯会议记录章节纪要，全文，思维导图\\视频2\\AI角色扮演在课堂中的实战运用_思维导图.xmind"
         }
@@ -88,13 +88,13 @@
       "attachments": [
         {
           "name": "授课演示.pptx",
-          "file": "att-11.pptx",
+          "file": "att-09.pptx",
           "size": "91.1 MB",
           "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\视频2： 中小学语文课文音视频素材智能检索助手\\授课演示.pptx"
         },
         {
           "name": "演示成果图.png",
-          "file": "att-12.png",
+          "file": "att-10.png",
           "size": "2.0 MB",
           "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\视频2： 中小学语文课文音视频素材智能检索助手\\演示成果图.png"
         }
@@ -103,19 +103,19 @@
     {
       "id": "c05",
       "title": "视频3： 教智绘教学助手（基础交互） / 教智绘教学助手授课视频",
-      "file": "course-05.mp4",
+      "file": "course-02.mp4",
       "size": "108.7 MB",
       "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\视频3： 教智绘教学助手（基础交互）\\教智绘教学助手授课视频.mp4",
       "attachments": [
         {
           "name": "授课演示.pptx",
-          "file": "att-15.pptx",
+          "file": "att-04.pptx",
           "size": "41.9 MB",
           "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\视频3： 教智绘教学助手（基础交互）\\授课演示.pptx"
         },
         {
           "name": "教智绘教学助手操作成果图.png",
-          "file": "att-16.png",
+          "file": "att-05.png",
           "size": "683 KB",
           "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\视频3： 教智绘教学助手（基础交互）\\教智绘教学助手操作成果图.png"
         }
@@ -130,37 +130,37 @@
       "attachments": [
         {
           "name": "第9课 AI个性化辅导进阶_原文.docx",
-          "file": "att-19.docx",
+          "file": "att-11.docx",
           "size": "9.2 MB",
           "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\教学视频1-3 腾讯会议记录章节纪要，全文，思维导图\\视频3\\第9课 AI个性化辅导进阶_原文.docx"
         },
         {
           "name": "第9课 AI个性化辅导进阶_导读.docx",
-          "file": "att-20.docx",
+          "file": "att-12.docx",
           "size": "9.7 MB",
           "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\教学视频1-3 腾讯会议记录章节纪要，全文，思维导图\\视频3\\第9课 AI个性化辅导进阶_导读.docx"
         },
         {
           "name": "第9课 AI个性化辅导进阶_思维导图.xmind",
-          "file": "att-21.xmind",
+          "file": "att-13.xmind",
           "size": "20 KB",
           "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\教学视频1-3 腾讯会议记录章节纪要，全文，思维导图\\视频3\\第9课 AI个性化辅导进阶_思维导图.xmind"
         },
         {
           "name": "第9课 AI个性化辅导进阶_原文.docx",
-          "file": "att-22.docx",
+          "file": "att-11.docx",
           "size": "9.2 MB",
           "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\教学视频1-5 腾讯会议记录章节纪要，全文，思维导图\\视频5\\第9课 AI个性化辅导进阶_原文.docx"
         },
         {
           "name": "第9课 AI个性化辅导进阶_导读.docx",
-          "file": "att-23.docx",
+          "file": "att-12.docx",
           "size": "9.7 MB",
           "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\教学视频1-5 腾讯会议记录章节纪要，全文，思维导图\\视频5\\第9课 AI个性化辅导进阶_导读.docx"
         },
         {
           "name": "第9课 AI个性化辅导进阶_思维导图.xmind",
-          "file": "att-24.xmind",
+          "file": "att-13.xmind",
           "size": "20 KB",
           "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\教学视频1-5 腾讯会议记录章节纪要，全文，思维导图\\视频5\\第9课 AI个性化辅导进阶_思维导图.xmind"
         }
@@ -169,19 +169,19 @@
     {
       "id": "c07",
       "title": "视频4： 中小学语文课文音视频素材智能检索助手 / 中小学语文课文音视频素材智能检索助手授课视频",
-      "file": "course-07.mp4",
+      "file": "course-04.mp4",
       "size": "131.5 MB",
       "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\视频4： 中小学语文课文音视频素材智能检索助手\\中小学语文课文音视频素材智能检索助手授课视频.mp4",
       "attachments": [
         {
           "name": "授课演示.pptx",
-          "file": "att-25.pptx",
+          "file": "att-09.pptx",
           "size": "91.1 MB",
           "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\视频4： 中小学语文课文音视频素材智能检索助手\\授课演示.pptx"
         },
         {
           "name": "演示成果图.png",
-          "file": "att-26.png",
+          "file": "att-10.png",
           "size": "2.0 MB",
           "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\视频4： 中小学语文课文音视频素材智能检索助手\\演示成果图.png"
         }
@@ -190,43 +190,43 @@
     {
       "id": "c08",
       "title": "视频5： AI个性化辅导进阶",
-      "file": "course-08.mp4",
+      "file": "course-06.mp4",
       "size": "749.2 MB",
       "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\视频5： AI个性化辅导进阶.mp4",
       "attachments": [
         {
           "name": "第9课 AI个性化辅导进阶_原文.docx",
-          "file": "att-29.docx",
+          "file": "att-11.docx",
           "size": "9.2 MB",
           "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\教学视频1-3 腾讯会议记录章节纪要，全文，思维导图\\视频3\\第9课 AI个性化辅导进阶_原文.docx"
         },
         {
           "name": "第9课 AI个性化辅导进阶_导读.docx",
-          "file": "att-30.docx",
+          "file": "att-12.docx",
           "size": "9.7 MB",
           "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\教学视频1-3 腾讯会议记录章节纪要，全文，思维导图\\视频3\\第9课 AI个性化辅导进阶_导读.docx"
         },
         {
           "name": "第9课 AI个性化辅导进阶_思维导图.xmind",
-          "file": "att-31.xmind",
+          "file": "att-13.xmind",
           "size": "20 KB",
           "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\教学视频1-3 腾讯会议记录章节纪要，全文，思维导图\\视频3\\第9课 AI个性化辅导进阶_思维导图.xmind"
         },
         {
           "name": "第9课 AI个性化辅导进阶_原文.docx",
-          "file": "att-32.docx",
+          "file": "att-11.docx",
           "size": "9.2 MB",
           "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\教学视频1-5 腾讯会议记录章节纪要，全文，思维导图\\视频5\\第9课 AI个性化辅导进阶_原文.docx"
         },
         {
           "name": "第9课 AI个性化辅导进阶_导读.docx",
-          "file": "att-33.docx",
+          "file": "att-12.docx",
           "size": "9.7 MB",
           "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\教学视频1-5 腾讯会议记录章节纪要，全文，思维导图\\视频5\\第9课 AI个性化辅导进阶_导读.docx"
         },
         {
           "name": "第9课 AI个性化辅导进阶_思维导图.xmind",
-          "file": "att-34.xmind",
+          "file": "att-13.xmind",
           "size": "20 KB",
           "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\教学视频1-5 腾讯会议记录章节纪要，全文，思维导图\\视频5\\第9课 AI个性化辅导进阶_思维导图.xmind"
         }
@@ -243,13 +243,13 @@
       "attachments": [
         {
           "name": "授课演示.pptx",
-          "file": "att-06.pptx",
+          "file": "att-04.pptx",
           "size": "41.9 MB",
           "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\视频1：第三课 教智绘教学助手（基础交互）\\授课演示.pptx"
         },
         {
           "name": "教智绘教学助手操作成果图.png",
-          "file": "att-07.png",
+          "file": "att-05.png",
           "size": "683 KB",
           "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\视频1：第三课 教智绘教学助手（基础交互）\\教智绘教学助手操作成果图.png"
         }
@@ -264,13 +264,13 @@
       "attachments": [
         {
           "name": "授课演示.pptx",
-          "file": "att-13.pptx",
+          "file": "att-09.pptx",
           "size": "91.1 MB",
           "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\视频2： 中小学语文课文音视频素材智能检索助手\\授课演示.pptx"
         },
         {
           "name": "演示成果图.png",
-          "file": "att-14.png",
+          "file": "att-10.png",
           "size": "2.0 MB",
           "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\视频2： 中小学语文课文音视频素材智能检索助手\\演示成果图.png"
         }
@@ -279,19 +279,19 @@
     {
       "id": "op03",
       "title": "视频3： 教智绘教学助手（基础交互） / 教智绘教学助手操作视频",
-      "file": "op-03.mp4",
+      "file": "op-01.mp4",
       "size": "39.7 MB",
       "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\视频3： 教智绘教学助手（基础交互）\\教智绘教学助手操作视频.mp4",
       "attachments": [
         {
           "name": "授课演示.pptx",
-          "file": "att-17.pptx",
+          "file": "att-04.pptx",
           "size": "41.9 MB",
           "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\视频3： 教智绘教学助手（基础交互）\\授课演示.pptx"
         },
         {
           "name": "教智绘教学助手操作成果图.png",
-          "file": "att-18.png",
+          "file": "att-05.png",
           "size": "683 KB",
           "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\视频3： 教智绘教学助手（基础交互）\\教智绘教学助手操作成果图.png"
         }
@@ -300,19 +300,19 @@
     {
       "id": "op04",
       "title": "视频4： 中小学语文课文音视频素材智能检索助手 / 中小学语文课文音视频素材智能检索助手操作视频",
-      "file": "op-04.mp4",
+      "file": "op-02.mp4",
       "size": "88.5 MB",
       "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\视频4： 中小学语文课文音视频素材智能检索助手\\中小学语文课文音视频素材智能检索助手操作视频.mp4",
       "attachments": [
         {
           "name": "授课演示.pptx",
-          "file": "att-27.pptx",
+          "file": "att-09.pptx",
           "size": "91.1 MB",
           "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\视频4： 中小学语文课文音视频素材智能检索助手\\授课演示.pptx"
         },
         {
           "name": "演示成果图.png",
-          "file": "att-28.png",
+          "file": "att-10.png",
           "size": "2.0 MB",
           "source": "E:\\辅助证明材料\\A组教师\\视频课程及配套文件\\视频4： 中小学语文课文音视频素材智能检索助手\\演示成果图.png"
         }
