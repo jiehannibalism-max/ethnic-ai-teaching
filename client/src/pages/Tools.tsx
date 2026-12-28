@@ -24,7 +24,7 @@ import {
 import { useState, useMemo } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-const TOOLS_IMG = "/images/tools-section.svg";
+const TOOLS_IMG = `${import.meta.env.BASE_URL}images/tools-section.svg`;
 
 type Tool = {
   name: string;

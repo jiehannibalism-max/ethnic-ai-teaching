@@ -33,7 +33,7 @@ import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { STORAGE_KEYS } from "@/lib/storage";
 
-const COMMUNITY_IMG = "/images/community-section.svg";
+const COMMUNITY_IMG = `${import.meta.env.BASE_URL}images/community-section.svg`;
 
 interface Discussion {
   id: number;

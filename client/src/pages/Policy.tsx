@@ -17,7 +17,7 @@ import {
 import { toast } from "sonner";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-const POLICY_IMG = "/images/hero-banner.svg";
+const POLICY_IMG = `${import.meta.env.BASE_URL}images/hero-banner.svg`;
 
 const nationalPolicies = [
   {

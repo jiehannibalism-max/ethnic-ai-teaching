@@ -22,10 +22,10 @@ import { useEffect, useState, useRef } from "react";
 import { useImageWithFallback } from "@/hooks/useImageWithFallback";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-const HERO_IMG = "/images/hero-banner.svg";
-const TOOLS_IMG = "/images/tools-section.svg";
-const COMMUNITY_IMG = "/images/community-section.svg";
-const FALLBACK_IMG = "/og-image.svg";
+const HERO_IMG = `${import.meta.env.BASE_URL}images/hero-banner.svg`;
+const TOOLS_IMG = `${import.meta.env.BASE_URL}images/tools-section.svg`;
+const COMMUNITY_IMG = `${import.meta.env.BASE_URL}images/community-section.svg`;
+const FALLBACK_IMG = `${import.meta.env.BASE_URL}og-image.svg`;
 
 function AnimatedCounter({ end, duration = 2000, suffix = "" }: { end: number; duration?: number; suffix?: string }) {
   const [count, setCount] = useState(0);

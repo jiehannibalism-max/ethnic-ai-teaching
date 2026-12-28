@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-const INTL_IMG = "/images/hero-banner.svg";
+const INTL_IMG = `${import.meta.env.BASE_URL}images/hero-banner.svg`;
 
 const frameworks = [
   {
